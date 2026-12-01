@@ -202,3 +202,19 @@ remappings = [
 fs_permissions = [
     { access = "read", path = "deployments/safe-tx-builder/vnext-bugpocer" },
 ]
+
+[profile.transfer-policy]
+src = "packages/transfer-policy/src"
+test = "packages/transfer-policy/test"
+out = "out/transfer-policy"
+libs = ["packages/agent-policy/lib", "packages/claim-vault/lib"]
+solc = "0.8.24"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+evm_version = "paris"
+bytecode_hash = "ipfs"
+remappings = [
+    "@openzeppelin/contracts/=packages/agent-policy/lib/openzeppelin-contracts/contracts/",
+    "forge-std/=packages/claim-vault/lib/forge-std/src/",
+]
